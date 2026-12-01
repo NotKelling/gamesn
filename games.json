@@ -78,7 +78,7 @@
   {
     "name": "Speed Stars",
     "link": "games/speed-stars.html",
-    "image": "images/speedstars.jpg"
+    "image": "images/SpeedStars.jpg"
   },
   {
     "name": "Stack",
@@ -94,6 +94,116 @@
     "name": "Wheelie Bike",
     "link": "games/wheelie-bike.html",
     "image": "images/imagdes.jpg"
+  },
+  {
+    "name": "Bitlife",
+    "link": "games/Bitlife/index.html",
+    "image": "images/bitlife.png"
+  },
+  {
+    "name": "3D Flight Simulator",
+    "link": "games/3D-flight-simulator.html",
+    "image": "images/3dflightsim.jpg"
+  },
+  {
+    "name": "3D Free Kick",
+    "link": "games/3d-free-kick.html",
+    "image": "images/3dfreekick.jpg"
+  },
+  {
+    "name": "Angry Birds",
+    "link": "games/angry-birds.html",
+    "image": "images/angrybirds.jpg"
+  },
+  {
+    "name": "Backrooms",
+    "link": "games/backrooms.html",
+    "image": "images/backrooms.jpg"
+  },
+  {
+    "name": "Basketball Legends",
+    "link": "games/basketball-legends.html",
+    "image": "images/basketballlegends.jpg"
+  },
+  {
+    "name": "Basketball Stars",
+    "link": "games/basketball-stars.html",
+    "image": "images/basketballstars.jpg"
+  },
+  {
+    "name": "Crossy Road",
+    "link": "games/crossy-road.htm",
+    "image": "images/crossyroad.jpg"
+  },
+  {
+    "name": "Drift Boss",
+    "link": "games/drift-boss.htm",
+    "image": "images/driftboss.jpg"
+  },
+  {
+    "name": "Flappy Bird",
+    "link": "games/flappy-bird.html",
+    "image": "images/flappybird.jpg"
+  },
+  {
+    "name": "Moto X3M",
+    "link": "games/moto-x3m.htm",
+    "image": "images/motox3m.jpg"
+  },
+  {
+    "name": "Ragdoll Archers",
+    "link": "games/ragdoll-archers.htm",
+    "image": "images/ragdollarchers.jpg"
+  },
+  {
+    "name": "Ragdoll Hit",
+    "link": "games/ragdoll-hit.html",
+    "image": "images/ragdollhit.jpg"
+  },
+  {
+    "name": "Time Shooter 2",
+    "link": "games/time-shooter-2.html",
+    "image": "images/timeshooter2.jpg"
+  },
+  {
+    "name": "Time Shooter 3",
+    "link": "games/time-shooter-3.htm",
+    "image": "images/timeshooter3.jpg"
+  },
+  {
+    "name": "Tiny Fishing",
+    "link": "games/tiny-fishing.html",
+    "image": "images/tinyfishing.jpg"
+  },
+  {
+    "name": "Tunnel Rush",
+    "link": "games/tunnel-rush.html",
+    "image": "images/tunnelrush.jpg"
+  },
+  {
+    "name": "Unicycle Hero",
+    "link": "games/unicycle-hero.html",
+    "image": "images/unicyclehero.png"
+  },
+  {
+    "name": "Volley Random",
+    "link": "games/volley-random.html",
+    "image": "images/volleyrandom.jpg"
+  },
+  {
+    "name": "Wheely 2",
+    "link": "games/wheely-2.html",
+    "image": "images/wheely2.jpg"
+  },
+  {
+    "name": "Wordle Unlimited",
+    "link": "games/wordle-unlimited.html",
+    "image": "images/wordle.jpg"
+  },
+  {
+    "name": "Wrestle Bros",
+    "link": "games/wrestle-bros.html",
+    "image": "images/wrestlebros.jpg"
   }
 ]
 

@@ -24,8 +24,12 @@ fetch("games.json")
   .then(res => res.json())
   .then(games => {
     const grid = document.getElementById("gamesGrid");
+    const searchInput = document.getElementById("searchInput");
 
-    games.forEach(game => {
+    function renderGames(filteredGames) {
+      grid.replaceChildren();
+
+      filteredGames.forEach(game => {
       const card = document.createElement("a");
       card.className = "game-card";
       card.href = "play.html?name=" + encodeURIComponent(game.name) +
@@ -33,11 +37,25 @@ fetch("games.json")
       card.target = "_blank";
 
       card.innerHTML = `
-        <img src="${game.image}">
+        <img src="${game.image}" alt="${game.name}">
         <h3>${game.name}</h3>
       `;
 
+      card.querySelector("img").addEventListener("error", event => {
+        event.currentTarget.style.display = "none";
+      });
+
       grid.appendChild(card);
+      });
+    }
+
+    renderGames(games);
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      renderGames(games.filter(game =>
+        game.name.toLowerCase().includes(query)
+      ));
     });
   });
 </script>
