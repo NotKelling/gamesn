@@ -220,39 +220,6 @@ button svg {
 .vote-group .down.on { color: var(--red); }
 .vote-group .on svg { fill: currentColor; }
 
-/* Recently played */
-.recent { margin-top: 32px; }
-.recent h2 { font-size: 18px; margin-bottom: 12px; }
-
-.recent-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
-}
-
-.card {
-  display: block;
-  text-decoration: none;
-  color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color .2s, transform .2s;
-}
-.card:hover { border-color: var(--blue); transform: translateY(-2px); }
-
-.card .thumb {
-  aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34px;
-  font-weight: 800;
-  color: rgba(255,255,255,0.9);
-}
-.card .label { padding: 10px 12px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
 /* Toast */
 .toast {
   position: fixed;
@@ -342,11 +309,6 @@ button svg {
       </div>
     </div>
   </div>
-
-  <section class="recent" id="recent" hidden>
-    <h2>Recently played</h2>
-    <div class="recent-grid" id="recentGrid"></div>
-  </section>
 
 </main>
 
@@ -443,44 +405,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "f" || e.key === "F") fullscreenGame();
 });
 
-/* Recently played */
-function hue(str) {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
-  return h;
-}
-
-let recent = load("recentGames", []);
-if (url) {
-  recent = recent.filter(g => g.url !== url);
-  recent.unshift({ name, url });
-  recent = recent.slice(0, 7);
-  save("recentGames", recent);
-}
-
-const others = recent.filter(g => g.url !== url).slice(0, 6);
-if (others.length) {
-  const grid = document.getElementById("recentGrid");
-  others.forEach(g => {
-    const a = document.createElement("a");
-    a.className = "card";
-    a.href = "play.html?name=" + encodeURIComponent(g.name) + "&url=" + encodeURIComponent(g.url);
-
-    const thumb = document.createElement("div");
-    thumb.className = "thumb";
-    const h = hue(g.name);
-    thumb.style.background = "linear-gradient(135deg, hsl(" + h + ",55%,38%), hsl(" + ((h + 40) % 360) + ",60%,22%))";
-    thumb.textContent = (g.name.trim()[0] || "?").toUpperCase();
-
-    const label = document.createElement("div");
-    label.className = "label";
-    label.textContent = g.name;
-
-    a.append(thumb, label);
-    grid.appendChild(a);
-  });
-  document.getElementById("recent").hidden = false;
-}
 </script>
 
 </body>
