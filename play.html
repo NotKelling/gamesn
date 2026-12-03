@@ -6,134 +6,480 @@
 <title>Home | schoology</title>
 
 <style>
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-2: #172033;
+  --hover: #334155;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --blue: #3b82f6;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 body {
-  background: #0f172a;
-  color: white;
+  background:
+    radial-gradient(1000px 420px at 50% -120px, rgba(59,130,246,0.16), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 20px;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 14px;
 }
 
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 18px 6px 6px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.back-pill:hover { background: #b91c1c; }
+.back-pill .arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.15);
+  display: grid;
+  place-items: center;
+  transition: transform .2s;
+}
+.back-pill:hover .arrow { transform: translateX(-3px); }
+.back-pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.crumbs a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.crumbs a:hover { color: var(--text); }
+.crumbs .current { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Layout */
 .container {
-  width: 800px;
-  max-width: 95%;
-  padding: 20px;
+  width: 1000px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
 }
 
+/* Player */
 .game-wrapper {
-  background: #1e293b;
-  border-radius: 12px;
+  background: var(--panel);
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #334155;
-  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 1px rgba(59,130,246,0.05), 0 20px 60px rgba(0,0,0,0.5), 0 0 80px rgba(59,130,246,0.08);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 190px);
+  min-height: 240px;
+  background: #000;
 }
 
 iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 450px;
+  height: 100%;
   border: none;
   display: block;
-  background: black;
+  background: #000;
 }
 
-.game-info {
-  margin-top: 15px;
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(circle at center, #16213a, #0b1222);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+  transition: opacity .4s;
+}
+
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.overlay .big-title { color: var(--text); font-size: 22px; font-weight: 700; }
+
+.spinner {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.overlay.error .spinner { display: none; }
+.overlay.error .msg { color: #fca5a5; }
+.overlay .hint { font-size: 12px; color: #64748b; margin-top: -6px; }
+.overlay.error .hint { display: none; }
+
+/* Control bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
 }
 
 .game-title {
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.buttons {
-  display: flex;
-  gap: 10px;
-}
+.buttons { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: none;
   border-radius: 8px;
-  padding: 10px 16px;
+  padding: 9px 14px;
   cursor: pointer;
   font-size: 14px;
-  transition: 0.2s;
+  color: var(--text);
+  transition: background .2s, color .2s, transform .1s;
+}
+button:active { transform: scale(.97); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+button svg {
+  width: 16px; height: 16px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
 }
 
-.fullscreen-btn {
-  background: #1e293b;
-  color: white;
-  border: 1px solid #334155;
+.ghost { background: var(--panel); border: 1px solid var(--border); }
+.ghost:hover { background: var(--hover); }
+.ghost.active { background: var(--hover); border-color: var(--blue); }
+
+.icon-only { padding: 9px 11px; }
+
+.vote-group { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.vote-group button { background: transparent; border-radius: 0; padding: 9px 12px; color: var(--muted); }
+.vote-group button + button { border-left: 1px solid var(--border); }
+.vote-group button:hover { background: var(--hover); color: var(--text); }
+.vote-group .up.on { color: var(--blue); }
+.vote-group .down.on { color: var(--red); }
+.vote-group .on svg { fill: currentColor; }
+
+/* Recently played */
+.recent { margin-top: 32px; }
+.recent h2 { font-size: 18px; margin-bottom: 12px; }
+
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
 }
 
-.fullscreen-btn:hover {
-  background: #334155;
+.card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+.card .thumb {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+}
+.card .label { padding: 10px 12px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  .container { padding: 14px 12px 40px; }
+  .topbar-inner { padding: 10px 12px; }
+  .bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .game-title { font-size: 19px; white-space: normal; }
+  .buttons { flex-wrap: wrap; }
+  .screen { max-height: none; }
 }
 
-.back-btn {
-  background: #dc2626;
-  color: white;
-}
-
-.back-btn:hover {
-  background: #b91c1c;
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .spinner { animation-duration: 2s; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-pill" href="index.html" aria-label="Back to games">
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      Back
+    </a>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span class="current" id="crumbTitle">Game</span>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
 
   <div class="game-wrapper">
-    <iframe id="gameFrame"></iframe>
-  </div>
+    <div class="screen" id="screen">
+      <div class="overlay" id="overlay">
+        <div class="big-title" id="overlayTitle"></div>
+        <div class="spinner"></div>
+        <span class="msg" id="overlayText">Loading game…</span>
+        <span class="hint" id="overlayHint">Some games may take a bit to load.</span>
+      </div>
+      <iframe id="gameFrame" title="Game" allowfullscreen allow="fullscreen; autoplay; gamepad; keyboard-map"></iframe>
+    </div>
 
-  <div class="game-info">
-    <div class="game-title" id="title">Loading...</div>
+    <div class="bar">
+      <div class="game-title" id="title">Loading...</div>
 
-    <div class="buttons">
-      <button class="fullscreen-btn" onclick="fullscreenGame()">
-        ⛶ Fullscreen
-      </button>
+      <div class="buttons">
+        <div class="vote-group">
+          <button id="likeBtn" class="up" onclick="vote('up')" aria-label="Like">
+            <svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm0 0l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>
+            <span id="likeCount">0</span>
+          </button>
+          <button id="dislikeBtn" class="down" onclick="vote('down')" aria-label="Dislike">
+            <svg viewBox="0 0 24 24"><path d="M17 13V4h3v9h-3zm0 0l-4 8c-1.5 0-2.5-1-2.5-2.5V15H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/></svg>
+            <span id="dislikeCount">0</span>
+          </button>
+        </div>
 
-      <button class="back-btn" onclick="goBack()">
-        ⬅ Back
-      </button>
+        <button class="ghost icon-only" onclick="reloadGame()" title="Reload game" aria-label="Reload game">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>
+        </button>
+
+        <button class="ghost fullscreen-btn" onclick="fullscreenGame()" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          Fullscreen
+        </button>
+      </div>
     </div>
   </div>
 
-</div>
+  <section class="recent" id="recent" hidden>
+    <h2>Recently played</h2>
+    <div class="recent-grid" id="recentGrid"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "Game";
+const url = params.get("url") || "";
 
-const name = params.get("name");
-const url = params.get("url");
+const frame = document.getElementById("gameFrame");
+const overlay = document.getElementById("overlay");
+const overlayText = document.getElementById("overlayText");
 
-document.getElementById("title").textContent = name || "Game";
-document.getElementById("gameFrame").src = url || "";
+document.getElementById("title").textContent = name;
+document.getElementById("crumbTitle").textContent = name;
+document.getElementById("overlayTitle").textContent = name;
 
-function goBack() {
-  window.location.href = "index.html";
+/* Safe storage helpers */
+function load(key, fallback) {
+  try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+  catch (e) { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
 }
 
-function fullscreenGame() {
-  const frame = document.getElementById("gameFrame");
+/* Game loading */
+let hideTimer;
+function startGame() {
+  overlay.classList.remove("hidden", "error");
+  overlayText.textContent = "Loading game…";
+  clearTimeout(hideTimer);
+  frame.src = url;
+  hideTimer = setTimeout(() => overlay.classList.add("hidden"), 8000);
+}
 
-  if (frame.requestFullscreen) {
-    frame.requestFullscreen();
-  } else if (frame.webkitRequestFullscreen) {
-    frame.webkitRequestFullscreen();
-  } else if (frame.msRequestFullscreen) {
-    frame.msRequestFullscreen();
+frame.addEventListener("load", () => {
+  if (frame.getAttribute("src")) {
+    clearTimeout(hideTimer);
+    overlay.classList.add("hidden");
   }
+});
+
+if (url) {
+  startGame();
+} else {
+  overlay.classList.add("error");
+  overlayText.textContent = "No game selected. Go back and pick one.";
+}
+
+function reloadGame() {
+  if (!url) return;
+  startGame();
+  toast("Reloading…");
+}
+
+/* Likes (saved in this browser only) */
+const voteKey = "vote:" + name;
+let myVote = load(voteKey, null);
+
+function renderVotes() {
+  document.getElementById("likeCount").textContent = myVote === "up" ? 1 : 0;
+  document.getElementById("dislikeCount").textContent = myVote === "down" ? 1 : 0;
+  document.getElementById("likeBtn").classList.toggle("on", myVote === "up");
+  document.getElementById("dislikeBtn").classList.toggle("on", myVote === "down");
+}
+
+function vote(type) {
+  myVote = myVote === type ? null : type;
+  save(voteKey, myVote);
+  renderVotes();
+}
+renderVotes();
+
+/* Toast */
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+/* Fullscreen */
+function fullscreenGame() {
+  if (frame.requestFullscreen) frame.requestFullscreen();
+  else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+  else if (frame.msRequestFullscreen) frame.msRequestFullscreen();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "f" || e.key === "F") fullscreenGame();
+});
+
+/* Recently played */
+function hue(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
+  return h;
+}
+
+let recent = load("recentGames", []);
+if (url) {
+  recent = recent.filter(g => g.url !== url);
+  recent.unshift({ name, url });
+  recent = recent.slice(0, 7);
+  save("recentGames", recent);
+}
+
+const others = recent.filter(g => g.url !== url).slice(0, 6);
+if (others.length) {
+  const grid = document.getElementById("recentGrid");
+  others.forEach(g => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = "play.html?name=" + encodeURIComponent(g.name) + "&url=" + encodeURIComponent(g.url);
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    const h = hue(g.name);
+    thumb.style.background = "linear-gradient(135deg, hsl(" + h + ",55%,38%), hsl(" + ((h + 40) % 360) + ",60%,22%))";
+    thumb.textContent = (g.name.trim()[0] || "?").toUpperCase();
+
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = g.name;
+
+    a.append(thumb, label);
+    grid.appendChild(a);
+  });
+  document.getElementById("recent").hidden = false;
 }
 </script>
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Home | schoology</title>
-  <link rel="icon" type="image/x-icon" href="unnamed.png">
+  <link rel="icon" type="image/x-icon" href="schoology.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,7 +34,6 @@ fetch("games.json")
       card.className = "game-card";
       card.href = "play.html?name=" + encodeURIComponent(game.name) +
                    "&url=" + encodeURIComponent(game.link);
-      card.target = "_blank";
 
       card.innerHTML = `
         <img src="${game.image}" alt="${game.name}">

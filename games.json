@@ -204,6 +204,61 @@
     "name": "Wrestle Bros",
     "link": "games/wrestle-bros.html",
     "image": "images/wrestlebros.jpg"
+  },
+  {
+    "name": "Cookie Clicker",
+    "link": "games/cookie-clicker.htm",
+    "image": "images/cookieclicker.jpg"
+  },
+  {
+    "name": "Google Baseball",
+    "link": "games/google-baseball.html",
+    "image": "images/googlebaseball.jpg"
+  },
+  {
+    "name": "Happy Wheels",
+    "link": "games/happy-wheels.html",
+    "image": "images/happywheels.jpg"
+  },
+  {
+    "name": "Highway Traffic",
+    "link": "games/highway-traffic.html",
+    "image": "images/highwaytraffic.jpg"
+  },
+  {
+    "name": "House of Hazards",
+    "link": "games/house-of-hazards.html",
+    "image": "images/houseofhazards.jpg"
+  },
+  {
+    "name": "Papa's Pizzeria",
+    "link": "games/papas-pizzeria.html",
+    "image": "images/papaspizzeria.jpg"
+  },
+  {
+    "name": "Paper.io 2",
+    "link": "games/paper-io-2.htm",
+    "image": "images/paperio2.jpg"
+  },
+  {
+    "name": "Parking Fury",
+    "link": "games/parking-fury.html",
+    "image": "images/parkingfury.jpg"
+  },
+  {
+    "name": "Polytrack",
+    "link": "games/polytrack.html",
+    "image": "images/polytrack.jpg"
+  },
+  {
+    "name": "Ragdoll Soccer",
+    "link": "games/ragdoll-soccer.html",
+    "image": "images/ragdollsoccer2.jpg"
+  },
+  {
+    "name": "Melon Playground",
+    "link": "games/melon-playground.html",
+    "image": "images/melonplayground.png"
   }
 ]
 
